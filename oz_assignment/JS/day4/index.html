@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실시간 암호화폐 가격 변동 추적기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>실시간 암호화폐 가격 변동 추적기</h1>
+
+        <!-- 탭: 전체보기 / 관심항목 -->
+        <div class="tabs">
+            <button class="tab active" data-tab="all">전체보기</button>
+            <button class="tab" data-tab="favorites">관심항목 <span id="fav-count">0</span></button>
+        </div>
+
+        <!-- 검색 -->
+        <input type="text" id="search" placeholder="심볼 검색 (예: BTCUSDT)" autocomplete="off">
+
+        <!-- 상태 표시 (마지막 업데이트 시간, 오류 등) -->
+        <p id="status">데이터를 불러오는 중...</p>
+
+        <!-- 목록 -->
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>관심</th>
+                        <th>심볼</th>
+                        <th class="num">현재가</th>
+                        <th class="num">24시간 변동률</th>
+                        <th class="num">최고가</th>
+                        <th class="num">최저가</th>
+                    </tr>
+                </thead>
+                <tbody id="coin-list"></tbody>
+            </table>
+        </div>
+
+        <!-- 목록이 비었을 때 안내 -->
+        <p id="empty" hidden></p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

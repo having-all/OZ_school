@@ -1,0 +1,177 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f4f5f7;
+    color: #222;
+    font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+
+.container {
+    max-width: 960px;
+    margin: 2.4rem auto;
+    padding: 2rem 1.5rem;
+    background-color: #fff;
+    border-radius: 0.8rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+h1 {
+    text-align: center;
+    font-size: 1.6rem;
+    margin: 0 0 1.2rem;
+    color: #1f2d3d;
+}
+
+/* ---------- 탭 ---------- */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+}
+
+.tab {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0.3rem;
+    background-color: #e9ecef;
+    color: #333;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.tab.active {
+    background-color: #1f2d3d;
+    color: #fff;
+}
+
+#fav-count {
+    display: inline-block;
+    min-width: 1.2rem;
+    margin-left: 0.2rem;
+    padding: 0 0.3rem;
+    border-radius: 1rem;
+    background-color: rgba(0, 0, 0, 0.12);
+    font-size: 0.75rem;
+}
+
+/* ---------- 검색 ---------- */
+#search {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto 0.6rem;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 0.3rem;
+    font-size: 0.9rem;
+}
+
+#search:focus {
+    outline: none;
+    border-color: #1f2d3d;
+}
+
+#status {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #888;
+    margin: 0 0 1rem;
+}
+
+#status.error {
+    color: #d63031;
+}
+
+/* ---------- 표 ---------- */
+.table-wrap {
+    overflow-x: auto;          /* 좁은 화면에서는 가로 스크롤 */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+th {
+    padding: 0.6rem;
+    background-color: #f1f3f5;
+    color: #666;
+    font-size: 0.8rem;
+    font-weight: normal;
+    text-align: left;
+    white-space: nowrap;
+}
+
+td {
+    padding: 0.6rem;
+    border-bottom: 1px solid #f1f1f1;
+    white-space: nowrap;
+}
+
+.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;   /* 숫자 폭을 같게 해서 덜 흔들리게 */
+}
+
+.symbol {
+    font-weight: bold;
+}
+
+tbody tr:hover {
+    background-color: #fafbfc;
+}
+
+/* 상승: 빨강, 하락: 파랑 (국내 거래소 표시 방식) */
+.up {
+    color: #e03131;
+    font-weight: bold;
+}
+
+.down {
+    color: #1971c2;
+    font-weight: bold;
+}
+
+/* 가격이 바뀌는 순간 잠깐 배경 깜빡임 */
+.flash-up {
+    animation: flashUp 0.6s;
+}
+
+.flash-down {
+    animation: flashDown 0.6s;
+}
+
+@keyframes flashUp {
+    from { background-color: rgba(224, 49, 49, 0.18); }
+    to   { background-color: transparent; }
+}
+
+@keyframes flashDown {
+    from { background-color: rgba(25, 113, 194, 0.18); }
+    to   { background-color: transparent; }
+}
+
+/* ---------- 관심(별) 버튼 ---------- */
+.star {
+    border: none;
+    background: none;
+    font-size: 1.1rem;
+    color: #ccc;
+    cursor: pointer;
+    padding: 0;
+}
+
+.star.on {
+    color: #f5b301;
+}
+
+#empty {
+    text-align: center;
+    color: #888;
+    padding: 2rem 0;
+}
